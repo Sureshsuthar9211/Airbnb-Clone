@@ -130,6 +130,7 @@ The main objective of this project was to gain practical experience in full-stac
 **Suresh Suthar**
 
 - GitHub: [@Sureshsuthar9211](https://github.com/Sureshsuthar9211)
+- Linked-in: [@Sureshsuthar06](https://www.linkedin.com/in/sureshsuthar06/)
 
 ---
 
