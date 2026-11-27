@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+
+<body class="min-h-screen bg-gray-100">
+    <%- include('../partials/nav') %>
+
+    <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <section class="overflow-hidden rounded-xl bg-white shadow-lg">
+            <div class="bg-red-500 px-6 py-8 text-center text-white sm:px-10">
+                <p class="text-sm font-semibold uppercase tracking-wider text-red-100">Host dashboard</p>
+                <h1 class="mt-2 text-3xl font-bold"><%= editing ? 'Edit your home' : 'Register your home' %></h1>
+                <p class="mt-3 text-red-50"><%= editing ? 'Keep your listing details accurate for future guests.' : 'Share the details guests need to discover your place.' %></p>
+            </div>
+
+            <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" enctype="multipart/form-data" class="space-y-6 p-6 sm:p-10">
+                <input type="hidden" name="id" value="<%= editing ? home._id : '' %>">
+
+                <div>
+                    <label for="houseName" class="mb-2 block font-medium text-gray-700">House name</label>
+                    <input id="houseName" type="text" name="houseName" value="<%= editing ? home.houseName : '' %>" placeholder="Enter house name" required class="w-full rounded-lg border border-gray-300 p-3 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400">
+                </div>
+
+                <div>
+                    <label for="address" class="mb-2 block font-medium text-gray-700">Address</label>
+                    <input id="address" type="text" name="address" value="<%= editing ? home.address : '' %>" placeholder="Enter address" required autocomplete="street-address" class="w-full rounded-lg border border-gray-300 p-3 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400">
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <label for="price" class="mb-2 block font-medium text-gray-700">Price (₹/night)</label>
+                        <input id="price" type="number" name="price" value="<%= editing ? home.price : '' %>" placeholder="e.g. 2500" required class="w-full rounded-lg border border-gray-300 p-3 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+                    <div>
+                        <label for="photo" class="mb-2 block font-medium text-gray-700">Choose Photo</label>
+                        <input id="photo" 
+                        type="file"
+                        accept="image/jpg, image/png image/jpeg"
+                        name="photo" 
+                        class="w-full rounded-lg border border-gray-300 p-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="description" class="mb-2 block font-medium text-gray-700">Description</label>
+                    <textarea id="description" name="description" placeholder="Describe your home" rows="5" class="w-full resize-y rounded-lg border border-gray-300 p-3 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400"><%= editing ? home.description : '' %></textarea>
+                </div>
+
+                <button type="submit" class="w-full rounded-lg bg-red-500 py-3 font-semibold text-white transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
+                    <%= editing ? 'Save changes' : 'Add home' %>
+                </button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

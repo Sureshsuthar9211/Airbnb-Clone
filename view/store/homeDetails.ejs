@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+
+<body class="min-h-screen bg-gray-100">
+    <%- include('../partials/nav') %>
+
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <a href="/" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-red-500 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" /></svg>
+            Back to homes
+        </a>
+
+        <section class="overflow-hidden rounded-2xl bg-white shadow-lg lg:grid lg:grid-cols-2">
+            <div class="min-h-80 bg-gray-200 lg:min-h-full">
+                <img src="<%= home.photo %>" alt="<%= home.houseName %>" class="h-full w-full object-cover">
+            </div>
+
+            <div class="flex flex-col p-6 sm:p-10">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-red-500">Featured stay</p>
+                    <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-800 sm:text-4xl"><%= home.houseName %></h1>
+
+                    <p class="mt-4 flex items-start gap-2 text-gray-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-5 w-5 shrink-0 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.25 7-11a7 7 0 1 0-14 0c0 5.75 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                        <span><%= home.address %></span>
+                    </p>
+
+                    <div class="my-7 border-y border-gray-100 py-5">
+                        <p class="text-sm font-medium text-gray-500">Price per night</p>
+                        <p class="mt-1 text-3xl font-bold text-gray-800">₹<%= home.price %><span class="ml-1 text-base font-normal text-gray-500">/ night</span></p>
+                    </div>
+
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-800">About this home</h2>
+                        <p class="mt-2 leading-7 text-gray-600"><%= home.description %></p>
+                    </div>
+
+                    <div>
+                        <a href="/rules/:<%= home._id %>" class="text-blue-700">Download house rules</a>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <a href="" class="rounded-lg bg-red-500 px-5 py-3 text-center font-semibold text-white transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">Book house</a>
+                    <%- include('../partials/favoriteHomes') %>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

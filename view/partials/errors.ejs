@@ -1,0 +1,23 @@
+<% if( typeof(errors) !=='undefined' && errors.length> 0){ %>
+    <div class="rounded-lg border border-red-200 bg-red-50 p-6 text-red-800 shadow-sm" role="alert"
+        aria-labelledby="signup-errors-title">
+        <div class="flex items-start gap-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-red-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-10a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 8Zm0 6.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                    clip-rule="evenodd" />
+            </svg>
+            <div>
+                <h2 id="signup-errors-title" class="font-semibold">Errors :</h2>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+                    <% errors.forEach(error=> { %>
+                        <li>
+                            <%= error %>
+                        </li>
+                        <% }) %>
+                </ul>
+            </div>
+        </div>
+    </div>
+<% } %>
